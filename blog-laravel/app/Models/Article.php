@@ -20,4 +20,9 @@ class Article extends Model
     public function tag(){
         return $this->belongsToMany(Tag::class);
     }
+
+    public function scopeRecent($query)
+{
+    return $query->orderBy('created_at', 'desc')->take(5);
+}
 }
